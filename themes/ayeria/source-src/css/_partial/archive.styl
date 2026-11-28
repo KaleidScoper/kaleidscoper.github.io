@@ -52,17 +52,23 @@
   margin-top: 1.5rem
 
 .archive-article-date
-  position relative
-  display: block
   @extend $block-caption
-  &::before
-    content ''
-    position absolute
-    top 50%
-    left -3.5rem
-    margin-top -.5rem
-    rounded-circle(1rem)
-    background-color var(--color-border)
+  // 日期与标题通过 table-cell 共享基线，日期行盒因此低于整行中线；
+  // 这是刻意的排版，不是需要居中的误差。
+  // 标记挂在日期的行盒上，而不是被表格行拉高的单元格上：
+  // 后者会让 50% 落在整行中线，高于文字的视觉中心。time 作为
+  // 内联块只占日期行盒的高度，因此 50% 与日期字高带对齐。
+  time
+    position relative
+    display inline-block
+    &::before
+      content ''
+      position absolute
+      top 50%
+      left -3.5rem
+      margin-top -.5rem
+      rounded-circle(1rem)
+      background-color var(--color-border)
 
 .page-type-title
   margin 0
