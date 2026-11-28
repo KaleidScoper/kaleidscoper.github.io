@@ -1,7 +1,7 @@
 ---
 title: 利用QQ XML卡片获取真实IP
 date: 2024-11-11 13:44:24
-categories: [技术, 安全, 开源情报]
+categories: [技术, 安全, 社会工程]
 tags: [PHP, 原创]
 author: KaleidScoper
 reward: true

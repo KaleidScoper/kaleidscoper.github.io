@@ -72,42 +72,45 @@ index_generator:
   order_by: -date
 
 # Category & Tag
-# 声明！！！本站用分类来归档文章，标签仅用于检索文章
+# 用分类来归档文章，标签仅用于检索文章。
 default_category: uncategorized
 category_map:
   技术: tech # 一级分类，下辖两个二级分类安全和开发
 
   安全: sec # 二级分类
-  开源情报: osint
+  社会工程: osint
   反社工: opsec
-  Web安全: websec
-  AI安全: aisec
+  Web 安全: websec
+  AI 安全: aisec
   逆向工程: reverse
   密码学: crypto
 
   开发: dev # 二级分类
-  Web开发: webdev
-  AI开发: aidev
-  UE5开发: ue5
+  Web 开发: webdev
+  AI 开发: aidev
+  UE5: ue5
   安卓开发: android
   桌面开发: desktop
+
+  艺术: art # 一级分类
+
+  写作: writing
+  美术: drawing
+  小曲: composing
+
 
   杂谈: talk # 一级分类
 
   旅行: travel # 二级分类，文章的文件名直接采用城市英文名
-  国内: domestic
-  国外: abroad
-
-  我的笔记: diary # 二级分类，文章的文件名直接采用diary-年份
-
-  电子游戏: game # 二级分类
-  电影剧集: movie
+  游戏: game # 二级分类，下同
+  美食: food
+  电影: movie
   漫画动漫: otaku
-  音乐品鉴: music
+  音乐: music
   书刊诗文: book
   人文社科: humanity # 下辖历史、哲学、政治等分类，但此二级分类处不再细分，使用tag。为什么呢？因为分类具有唯一性。同理书刊、电影等分类也是如此。
 
-  未分类: uncategorized # 一级分类
+  未分类: uncategorized # 一级分类，下辖以年月命名的二级分类，如“2026 年 5 月”，来避免未分类文章扁平地混在一起。
 
 tag_map:
   教程: tutorial
@@ -115,6 +118,10 @@ tag_map:
   转载: repost
   原创: original
   翻译: translation
+
+  Blender: blender
+  建模: modeling
+  渲染: rendering
 
   我的世界: minecraft
   三国杀: sanguosha

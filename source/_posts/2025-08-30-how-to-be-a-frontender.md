@@ -1,7 +1,7 @@
 ---
 title: 现代前端开发入门指南
 date: 2025-08-30
-categories: [技术, 开发, Web开发]
+categories: [技术, 开发, Web 开发]
 tags: [教程,CSS,JavaScript,Vue,HTML,原创]
 author: KaleidScoper
 reward: true

@@ -1,7 +1,7 @@
 ---
 title: 什么是糟糕的化用——从《我本将心向明月》的神人歌词谈起
 date: 2026-05-18 12:00:00
-categories: [杂谈, 音乐品鉴]
+categories: [杂谈, 音乐]
 tags: [原创, 文学, 美学]
 author: KaleidScoper
 ---

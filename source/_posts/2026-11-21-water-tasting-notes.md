@@ -1,7 +1,7 @@
 ---
 title: 大水理论实验笔记
 date: 2026-11-21 00:08:00
-categories: [杂谈, 我的笔记]
+categories: [杂谈, 美食]
 tags: [原创]
 author: KaleidScoper
 ---

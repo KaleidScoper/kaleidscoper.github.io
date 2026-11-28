@@ -1,7 +1,7 @@
 ---
 title: 说水
 date: 2021-02-15 22:51:00
-categories: [杂谈, 书刊诗文]
+categories: [艺术, 写作]
 tags: [原创, 文学]
 author: KaleidScoper
 ---

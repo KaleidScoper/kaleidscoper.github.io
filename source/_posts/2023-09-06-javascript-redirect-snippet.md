@@ -1,7 +1,7 @@
 ---
 title: JavaScript实现网页重定向
 date: 2023-09-06 21:11:04
-categories: [技术, 开发, Web开发]
+categories: [技术, 开发, Web 开发]
 tags: [HTML, JavaScript, 转载]
 ---
 

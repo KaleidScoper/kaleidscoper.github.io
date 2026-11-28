@@ -1,7 +1,7 @@
 ---
 title: 一血诸葛诞翻盘
 date: 2024-11-26 19:01:13
-categories: [杂谈,电子游戏]
+categories: [杂谈, 游戏]
 tags: [三国杀,原创]
 author: KaleidScoper
 ---

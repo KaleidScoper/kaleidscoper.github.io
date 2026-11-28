@@ -1,7 +1,7 @@
 ---
 title: JavaScript随机碎碎念
 date: 2024-10-13 22:35:31
-categories: [技术, 开发, Web开发]
+categories: [技术, 开发, Web 开发]
 tags: [JavaScript, 原创]
 author: KaleidScoper
 reward: true

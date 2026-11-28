@@ -1,7 +1,7 @@
 ---
 title: "Markdown入门：Md语法和LaTeX公式"
 date: 2025-03-20 12:00:00
-categories: [技术, 开发, Web开发]
+categories: [技术, 开发, Web 开发]
 tags: [教程, Markdown, LaTeX, 原创]
 author: KaleidScoper
 reward: true

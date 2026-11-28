@@ -1,7 +1,7 @@
 ---
 title: DeepSeek V4.* API 提示词越狱（网络安全）
 date: 2026-08-28 21:07:21
-categories: [技术, 安全, AI安全]
+categories: [技术, 安全, AI 安全]
 tags: [原创, 人工智能, 大模型]
 author: KaleidScoper
 reward: true

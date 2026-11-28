@@ -1,7 +1,7 @@
 ---
 title: Arc Raiders 家具系统详解
 date: 2026-11-16 12:00:00
-categories: [杂谈, 电子游戏]
+categories: [杂谈, 游戏]
 tags: [原创, 教程, Arc Raiders]
 author: KaleidScoper
 ---

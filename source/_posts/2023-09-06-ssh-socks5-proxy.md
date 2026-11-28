@@ -1,7 +1,7 @@
 ---
 title: SSH Socks5代理
 date: 2023-09-06 22:15:18
-categories: [技术, 开发, Web开发]
+categories: [技术, 开发, Web 开发]
 tags: [Linux, 原创]
 author: KaleidScoper
 reward: true
