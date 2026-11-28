@@ -8,6 +8,9 @@
 //
 // All decorative lines use `currentColor` so they follow the body text
 // color in both light and dark modes automatically.
+//
+// On desktop the page lays out two such blocks per row when the content
+// area is wide enough (see "Desktop two-column layout" below).
 // ==========================================================================
 
 .categories-box
@@ -101,6 +104,28 @@
 .cat-subcount
   font-size: 0.85em
   color: var(--color-text-secondary)
+
+// ---------------------------------------------------------------------------
+// Desktop two-column layout
+// ---------------------------------------------------------------------------
+
+// The desktop content area is a fixed 80rem (source/css/ayeria-layout.styl),
+// which comfortably fits two blocks side by side.
+// Breakpoint is 769px rather than 768px: the narrow-screen rule below matches
+// 768px too, which would stack a block's inner columns while the page is
+// already two columns wide.
+@media (min-width: 769px)
+  .categories-box
+    display: grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    column-gap: 4rem
+    row-gap: 3.5rem
+
+  .cat-block
+    // Keep long category names from stretching the grid tracks.
+    min-width: 0
+    // Row spacing is handled by row-gap now; keeping the margin would double it.
+    margin-bottom: 0
 
 // ---------------------------------------------------------------------------
 // Responsive — stack columns on narrow screens
