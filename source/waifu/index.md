@@ -161,6 +161,36 @@ layout: page
     </div>
   </div>
 
+  <div class="card" style="--bg:url('img/yuta.webp')">
+    <div class="card-content">
+      <img src="img/yuta.webp" srcset="img/thumbs/yuta-94.webp 1x, img/thumbs/yuta-188.webp 2x, img/thumbs/yuta-282.webp 3x" loading="lazy" decoding="async" width="100" height="100" alt="乙骨 忧太">
+      <h2>乙骨 忧太</h2>
+      <p class="subname">Okkotsu Yuta</p>
+      <p class="intro">《咒术回战》</p>
+      <a href="https://zh.moegirl.org.cn/乙骨忧太" target="_blank" rel="noopener noreferrer" class="wiki-btn">萌娘百科</a>
+    </div>
+  </div>
+
+  <div class="card" style="--bg:url('img/yuji.jpg')">
+    <div class="card-content">
+      <img src="img/yuji.jpg" srcset="img/thumbs/yuji-94.webp 1x, img/thumbs/yuji-188.webp 2x, img/thumbs/yuji-282.webp 3x" loading="lazy" decoding="async" width="100" height="100" alt="虎杖 悠仁">
+      <h2>虎杖 悠仁</h2>
+      <p class="subname">Itadori Yuji</p>
+      <p class="intro">《咒术回战》</p>
+      <a href="https://zh.moegirl.org.cn/虎杖悠仁" target="_blank" rel="noopener noreferrer" class="wiki-btn">萌娘百科</a>
+    </div>
+  </div>
+
+  <div class="card" style="--bg:url('img/sukuna.webp')">
+    <div class="card-content">
+      <img src="img/sukuna.webp" srcset="img/thumbs/sukuna-94.webp 1x, img/thumbs/sukuna-188.webp 2x, img/thumbs/sukuna-282.webp 3x" loading="lazy" decoding="async" width="100" height="100" alt="两面宿傩">
+      <h2>两面宿傩</h2>
+      <p class="subname">Ryomen Sukuna</p>
+      <p class="intro">《咒术回战》</p>
+      <a href="https://zh.moegirl.org.cn/两面宿傩" target="_blank" rel="noopener noreferrer" class="wiki-btn">萌娘百科</a>
+    </div>
+  </div>
+
   <!-- 《星球大战》 -->
   <div class="card" style="--bg:url('img/han-solo.webp')">
     <div class="card-content">
@@ -318,7 +348,7 @@ layout: page
   <!-- 《原神》 -->
   <div class="card" style="--bg:url('img/wanderer.png')">
     <div class="card-content">
-      <img src="img/wanderer.png" srcset="img/thumbs/wanderer-94.webp 1x, img/thumbs/wanderer-188.webp 2x, img/thumbs/wanderer-282.webp 3x" loading="lazy" decoding="async" width="100" height="100" alt="散兵">
+      <img src="img/wanderer.webp" srcset="img/thumbs/wanderer-94.webp 1x, img/thumbs/wanderer-188.webp 2x, img/thumbs/wanderer-282.webp 3x" loading="lazy" decoding="async" width="100" height="100" alt="散兵">
       <h2>流浪者</h2>
       <p class="subname">Wanderer</p>
       <p class="intro">《原神》</p>
@@ -333,6 +363,16 @@ layout: page
       <p class="subname">Zhongli</p>
       <p class="intro">《原神》</p>
       <a href="https://zh.wikipedia.org/wiki/钟离_(原神)" target="_blank" rel="noopener noreferrer" class="wiki-btn">维基百科</a>
+    </div>
+  </div>
+
+  <div class="card" style="--bg:url('img/xiao.webp')">
+    <div class="card-content">
+      <img src="img/xiao.webp" srcset="img/thumbs/xiao-94.webp 1x, img/thumbs/xiao-188.webp 2x, img/thumbs/xiao-282.webp 3x" loading="lazy" decoding="async" width="100" height="100" alt="魈">
+      <h2>魈</h2>
+      <p class="subname">Xiao</p>
+      <p class="intro">《原神》</p>
+      <a href="https://zh.moegirl.org.cn/魈" target="_blank" rel="noopener noreferrer" class="wiki-btn">萌娘百科</a>
     </div>
   </div>
 
