@@ -59,6 +59,13 @@ themes/ayeria/      自研主题源码（直接修改此处）
 
 文章格式与脚注规范见 [doc/blog-post-format-standard.md](doc/blog-post-format-standard.md)：解释性/补充性括号改写为脚注；脚注文本不加句号，让注文在视觉上区别于正文（只是排版选择，不是内容禁忌）；语气、节奏、对译、缩写、读音、规格等不宜作脚注的括号保留。
 
+## 笔记仓库（NotesHub）
+
+- 另有一个私有的 NotesHub 笔记仓库，其本地克隆一般默认放在本仓库同级目录（`../NotesHub-NoteBook`）；本地找不到时先询问用户，不要自行创建，也不要在公开内容中暴露其远端地址。
+- 需要读取或编辑笔记、看板，或在博客与笔记之间搬运内容时，先读 [.agents/skills/noteshub/SKILL.md](.agents/skills/noteshub/SKILL.md)（NotesHub 官方 skill，MIT；来源与许可见同目录的 `SOURCE.md` 和 `LICENSE`）。
+- 该笔记仓库根目录的 `README.md` 是分类逻辑、看板结构、同步和隐私准则的权威文档；它的 `AGENTS.md`（如存在），只是指向 README 的入口。
+- 本仓库是公开仓库，笔记仓库是私有仓库：不得把笔记原文、个人信息或凭据写入本仓库或公开文章；如果写入了，应告知用户。
+
 ## 主题开发
 
 `themes/ayeria/` 是自研主题 hexo-theme-ayeria 的工作副本，需要修改主题外观或功能时**直接修改 `themes/ayeria/` 下的代码**。`_config.ayeria.yml` 仅用于配置项覆盖（颜色、菜单、插件开关等），不能替代代码层面的改动。
