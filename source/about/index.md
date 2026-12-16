@@ -3,13 +3,16 @@ title: 关于
 date: 2025-03-19 12:00:00
 layout: page
 profile_hats:
+---
+
+<!--
   - 小粉红
   - 基本盘
   - 海盗党
   - 原批
   - 左翼民粹份子
   - 皇汉
----
+-->
 
 <link rel="stylesheet" href="/about/glass-card.css">
 <script src="/about/hats.js" defer></script>
@@ -26,9 +29,11 @@ profile_hats:
   </div>
   <div class="profile-info">
     <h2 class="profile-name">Kaleid Scoper</h2>
-    <p class="profile-title">漢人 | 安徽大学 | INTP</p>
+    <p class="profile-title">安徽大学 | 网络安全 | UI/UX | Shader</p>
     <p class="profile-desc">
-      欢迎来到我的博客！我是 Kale，毕业于信息安全专业。此网站主要用于堆放我写的一些没用的东西，祝你度过美好的一天~
+      欢迎来到我的博客！我是 Kaleid，一名关注视觉、创意的个人开发者。
+      
+      此网站用来收录我的所有胡思乱想与碎碎念。话虽如此，如果它们能对你有所帮助，一切就真的太棒了！
     </p>
   </div>
 </div>
@@ -51,11 +56,11 @@ profile_hats:
   </a>
 </div>
 
-网站源码中接近 50% 的自定义代码由 Claude Code 辅助生成，非自定义代码 100% 来自 Hexo 等开源项目；100% 的文章/页面内容由我手工编写，不含有 AI 生成内容。
+网站源码中接近 50% 的自定义代码由 Claude Code 辅助生成，其他来自 Hexo 等开源项目或手工编写；100% 的文章/页面内容由我手工编写，不含有 AI 生成内容。
 
-网站使用的主题为 **自研主题 [Ayeria](https://kaleidscoper.github.io/ayeria)**，其 UI/UX 设计、配色方案等均为人工完成。
+网站使用的主题为 **自研主题 [Ayeria](https://kaleidscoper.github.io/ayeria)**，其 UI/UX 设计、配色方案等均饱含爱意地手工完成！
 
-本站所有的由我原创的信息，包括源代码、文章、交互设计等，均不带限制地**允许**用于 AI 训练。
+本站所有的由我原创的信息，包括源代码、文章、交互设计、美术作品等，均不带限制地**允许**用于 AI 训练。
 
 网站无任何评论审核、封禁、禁言、敏感词条等规则，这也意味着您可能看见始料未及的恶意内容。<strong>您在此处发布的内容最好遵守您居住地的相关法律法规。</strong>
 
