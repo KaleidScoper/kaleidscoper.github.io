@@ -29,11 +29,11 @@ profile_hats:
   </div>
   <div class="profile-info">
     <h2 class="profile-name">Kaleid Scoper</h2>
-    <p class="profile-title">安徽大学 | 网络安全 | UI/UX | Shader</p>
-    <p class="profile-desc">
-      欢迎来到我的博客！我是 Kaleid，一名关注视觉、创意的个人开发者。
-      
-      此网站用来收录我的所有胡思乱想与碎碎念。话虽如此，如果它们能对你有所帮助，一切就真的太棒了！
+    <p>安徽大学 | 网络安全 | UI/UX | Shader</p>
+    <!--p class="profile-title">安徽大学 | 网络安全 | UI/UX | Shader</p-->
+    <p>
+    <!--p class="profile-desc"-->
+      欢迎来到我的博客！我是 Kaleid，一名关注视觉创意的个人开发者。
     </p>
   </div>
 </div>
@@ -55,6 +55,8 @@ profile_hats:
     <i class="ri-mail-fill"></i>
   </a>
 </div>
+
+此网站用来收录我的所有胡思乱想与碎碎念。话虽如此，如果它们能对你有所帮助，一切就真的太棒了！
 
 网站源码中接近 50% 的自定义代码由 Claude Code 辅助生成，其他来自 Hexo 等开源项目或手工编写；100% 的文章/页面内容由我手工编写，不含有 AI 生成内容。
 
