@@ -16,6 +16,19 @@
       positionFixedClass: "is-position-fixed",
       fixedSidebarOffset: "auto",
     });
+
+    // 标题含 KaTeX 公式时，tocbot 取的 textContent 会连 MathML 与 TeX 源码一起写进目录，
+    // 这里改用标题的可见文本重写目录文字
+    document.querySelectorAll(".tocbot a.toc-link").forEach(function (link) {
+      var heading = document.getElementById((link.getAttribute("href") || "").slice(1));
+      if (!heading || !heading.querySelector(".katex")) return;
+      var label = heading.cloneNode(true);
+      label.querySelectorAll(".katex").forEach(function (formula) {
+        var glyphs = formula.querySelector(".katex-html");
+        formula.replaceWith(document.createTextNode(glyphs ? glyphs.textContent : formula.textContent));
+      });
+      link.textContent = label.textContent;
+    });
   </script>
 <% } %>
 

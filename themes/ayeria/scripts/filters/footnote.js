@@ -21,9 +21,11 @@ const stripBrackets = html => html.replace(
   '$1$2'
 );
 
-const tagEndnotes = html => html.replace(
+const escapeAttribute = text => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
+const tagEndnotes = (html, translate) => html.replace(
   '<section class="footnotes">',
-  '<section class="footnotes" role="doc-endnotes" aria-label="注释">'
+  () => `<section class="footnotes" role="doc-endnotes" aria-label="${escapeAttribute(translate('footnotes.title'))}">`
 );
 
 const BACKREF = /<a href="#fnref(\d+)(?::\d+)?" class="footnote-backref">/g;
@@ -33,7 +35,7 @@ const BACKREF = /<a href="#fnref(\d+)(?::\d+)?" class="footnote-backref">/g;
  * 同一条注释被引用多次时，回链会出现多条（href 分别指向 fnref{n} 与 fnref{n}:1 …），
  * 读屏器需要知道这一条返回的是"第几处"，否则几个 "leftwards arrow" 无法区分。
  */
-const labelBackrefs = html => {
+const labelBackrefs = (html, translate) => {
   const totals = new Map();
   html.replace(BACKREF, (match, note) => {
     totals.set(note, (totals.get(note) || 0) + 1);
@@ -45,21 +47,24 @@ const labelBackrefs = html => {
     const nth = (seen.get(note) || 0) + 1;
     seen.set(note, nth);
     const label = totals.get(note) > 1
-      ? `返回正文引用（第 ${nth} 处）`
-      : '返回正文引用';
+      ? translate('footnotes.backref_numbered', nth)
+      : translate('footnotes.backref');
     return match.replace(
       'class="footnote-backref">',
-      `class="footnote-backref" aria-label="${label}">`
+      () => `class="footnote-backref" aria-label="${escapeAttribute(label)}">`
     );
   });
 };
 
-module.exports = post => {
+module.exports = function footnotes(post) {
   if (!post || typeof post.content !== 'string') return post;
   // 绝大多数文章没有脚注，先做一次廉价的短路
   if (post.content.indexOf('footnote') === -1) return post;
 
-  post.content = labelBackrefs(tagEndnotes(stripBrackets(post.content)));
+  const { i18n } = this.theme;
+  const languages = [].concat(post.lang || post.language || i18n.languages, 'default');
+  const translate = i18n.__(languages);
+  post.content = labelBackrefs(tagEndnotes(stripBrackets(post.content), translate), translate);
 
   return post;
 };

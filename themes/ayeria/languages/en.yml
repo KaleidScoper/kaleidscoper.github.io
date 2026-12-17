@@ -33,6 +33,11 @@ post:
   copyright_title: Copyright
   copyright_content: Copyright is owned by the author. For commercial reprints, please contact the author for authorization. For non-commercial reprints, please indicate the source.
 
+footnotes:
+  title: Footnotes
+  backref: Back to the reference
+  backref_numbered: Back to reference %d
+
 lock:
   lock_info: Please enter password
   lock_error: Incorrect password, please try again
