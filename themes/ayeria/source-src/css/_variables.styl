@@ -67,6 +67,9 @@ tag-color       = lighten(body-color,15%)
 border-radius   = 0.4rem
 border-width    = 0.1rem
 border-color    = froth
+// 装饰性发丝线：沿用 categories.styl 的 currentColor 低透明度做法。
+// 边框不能单独设 opacity，因此用 color-mix 把 currentColor 调成 12% 透明。
+hairline-color  = unquote("color-mix(in srgb, currentColor 12%, transparent)")
 
 // Layout
 aside-width      = 8rem
@@ -92,5 +95,4 @@ transition-fast          = all .1s ease-in-out 0s
 transition-base          = all .3s ease-in-out
 transition-fade          = opacity .15s linear
 transition-collapse      = height .35s ease
-
 

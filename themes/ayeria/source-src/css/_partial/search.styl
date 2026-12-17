@@ -95,10 +95,17 @@ body.darkmode
   box-sizing border-box
   transition background-color 0.3s ease
 
+  // The custom close button replaces the browser's native cancel button.
+  &::-webkit-search-results-decoration
+  &::-webkit-search-cancel-button
+    -webkit-appearance none
+
   &::placeholder
     color var(--search-input-placeholder)
 
 // Close button
+// search.js inserts this button inside .local-search-result, so the result
+// area must not establish a positioning context; anchor it to .local-search.
 .local-search-close
   position absolute !important
   top 0.9rem !important
@@ -121,11 +128,12 @@ body.darkmode
     background var(--search-close-hover) !important
 
   &::before
+    content '\eb52'
+    font-family remixicon
     font-size 130% !important
 
 // Results area
 .local-search-result
-  position relative
   overflow-y auto
   max-height calc(68vh - 4.4rem)
   padding 0 1.6rem
