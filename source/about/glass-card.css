@@ -1,5 +1,11 @@
 /* Glass Card */
 
+.profile-card-wrap {
+  position: relative;
+  isolation: isolate;
+  margin: 64px 0 20px;
+}
+
 .glass-card,
 .about-footer-art {
   --countryball-size: 160px;
@@ -22,12 +28,13 @@
   border: 1px solid var(--glass-border);
   border-radius: 20px;
   padding: 30px;
-  margin: 64px 0 20px;
+  margin: 0 0 20px;
   box-shadow: 0 8px 32px 0 var(--glass-shadow);
   display: flex;
   align-items: center;
   gap: 30px;
   position: relative;
+  z-index: 1;
   isolation: isolate;
 }
 
@@ -225,42 +232,56 @@ body.darkmode .glass-card {
 
 /* ── Social Links ── */
 
+/* 圆形按钮与站内 .float-btn（明暗切换、回到顶部）对齐：
+   半透明黑底、白色图标、常态 opacity 0.5、hover 1，hover 不改变颜色。
+   直径默认 4rem；窄屏缩小到 3rem，避免与右上角的中国球重叠。 */
 .social-links {
+  --social-size: 4rem;
+  --social-gap: 1.2rem;
+  --social-card-gap: 0.8rem;
+  --social-btn-bg: rgba(0, 0, 0, 0.5);
+  --social-btn-color: #ffffff;
+  --social-btn-opacity: 0.5;
+  --social-btn-opacity-hover: 1;
+  position: absolute;
+  top: 0;
+  left: 30px;
+  z-index: 2;
   display: flex;
-  justify-content: center;
-  gap: 18px;
-  margin: 30px 0;
+  align-items: center;
+  gap: var(--social-gap);
+  margin: 0;
+  padding: 0;
+  transform: translateY(calc(-100% - var(--social-card-gap)));
 }
 
 .social-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: var(--brand-color, #ccc);
-  font-size: 24px;
+  width: var(--social-size);
+  height: var(--social-size);
+  border: none;
+  border-radius: 50%;
+  background: var(--social-btn-bg);
+  color: var(--social-btn-color);
+  font-size: calc(var(--social-size) * 0.425);
+  opacity: var(--social-btn-opacity);
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: opacity 0.3s ease-in-out;
 }
 
 .social-icon svg {
-  width: 24px;
-  height: 24px;
+  width: calc(var(--social-size) * 0.425);
+  height: calc(var(--social-size) * 0.425);
   fill: currentColor;
 }
 
-.social-icon:hover {
-  transform: translateY(-3px);
-  background: color-mix(in srgb, var(--brand-color, #555) 20%, rgba(255, 255, 255, 0.1));
-  color: var(--brand-color, #fff);
-  border-color: color-mix(in srgb, var(--brand-color, #555) 40%, rgba(255, 255, 255, 0.2));
-  box-shadow: 0 6px 20px color-mix(in srgb, var(--brand-color, #555) 25%, transparent);
+.social-icon:hover,
+.social-icon:focus-visible,
+.social-icon:active {
+  color: var(--social-btn-color);
+  opacity: var(--social-btn-opacity-hover);
   text-decoration: none;
 }
 
@@ -273,12 +294,16 @@ body.darkmode .glass-card {
   margin: 32px 0 0;
 }
 
-body.darkmode .social-icon {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.12);
+@media (max-width: 420px) {
+  .social-links {
+    --social-size: 3rem;
+    --social-gap: 0.8rem;
+    left: 24px;
+  }
 }
 
-body.darkmode .social-icon:hover {
-  background: color-mix(in srgb, var(--brand-color, #555) 18%, rgba(255, 255, 255, 0.06));
-  border-color: color-mix(in srgb, var(--brand-color, #555) 35%, rgba(255, 255, 255, 0.12));
+@media (max-width: 340px) {
+  .social-links {
+    --social-gap: 0.5rem;
+  }
 }
