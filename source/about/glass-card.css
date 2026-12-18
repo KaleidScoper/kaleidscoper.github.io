@@ -234,7 +234,7 @@ body.darkmode .glass-card {
 
 /* 圆形按钮与站内 .float-btn（明暗切换、回到顶部）对齐：
    半透明黑底、白色图标、常态 opacity 0.5、hover 1，hover 不改变颜色。
-   直径默认 4rem；窄屏缩小到 3rem，避免与右上角的中国球重叠。 */
+   直径 4rem，与站内圆形按钮一致。 */
 .social-links {
   --social-size: 4rem;
   --social-gap: 1.2rem;
@@ -292,18 +292,4 @@ body.darkmode .glass-card {
   max-width: 100%;
   height: auto;
   margin: 32px 0 0;
-}
-
-@media (max-width: 420px) {
-  .social-links {
-    --social-size: 3rem;
-    --social-gap: 0.8rem;
-    left: 24px;
-  }
-}
-
-@media (max-width: 340px) {
-  .social-links {
-    --social-gap: 0.5rem;
-  }
 }
