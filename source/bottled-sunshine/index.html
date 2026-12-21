@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#040816" />
+    <meta name="description" content="🍋" />
+    <meta property="og:title" content="🍋" />
+    <meta property="og:description" content="🍋" />
+    <title>🍋</title>
+    <script type="module" crossorigin src="./assets/index-Bt8Er-Pt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CrFcpZW7.css">
+  </head>
+  <body>
+    <div id="app" data-ready="false">
+      <canvas id="stage" aria-label="柠檬望着风暴瓶"></canvas>
+
+      <div class="controls">
+        <button class="icon-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="开启声音">
+          <svg class="ico ico--sound-off" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 9.5v5h3.4L12 18V6L7.4 9.5H4z" />
+            <path d="M16.5 9.2l4.6 5.6M21.1 9.2l-4.6 5.6" />
+          </svg>
+          <svg class="ico ico--sound-on" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 9.5v5h3.4L12 18V6L7.4 9.5H4z" />
+            <path d="M15.6 9.2c1.6 1.5 1.6 4.1 0 5.6M18.4 6.7c3 2.9 3 7.7 0 10.6" />
+          </svg>
+        </button>
+        <button class="icon-btn" id="reset-view" type="button" aria-label="复位视角">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4.6 10.2A7.6 7.6 0 1 1 6 17.2" />
+            <path d="M4.2 5.6l.5 4.8 4.7-.8" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="loader" id="loader" role="status" aria-live="polite" aria-label="加载中">
+        <span class="loader-sun" aria-hidden="true">
+          <svg viewBox="0 0 88 88" fill="none">
+            <circle cx="44" cy="44" r="14.5" />
+            <path d="M44 8v13M44 67v13M8 44h13M67 44h13M18.6 18.6l9.2 9.2M60.2 60.2l9.2 9.2M69.4 18.6l-9.2 9.2M27.8 60.2l-9.2 9.2" />
+          </svg>
+        </span>
+      </div>
+
+      <div class="fatal" id="fatal" hidden>
+        <div class="fatal-inner">
+          <span class="fatal-sun" aria-hidden="true">
+            <svg viewBox="0 0 88 88" fill="none">
+              <circle cx="44" cy="44" r="14.5" />
+              <path d="M33 34l22 22M55 34L33 56" />
+            </svg>
+          </span>
+          <button type="button" class="fatal-retry" onclick="location.reload()" aria-label="Retry">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4.6 10.2A7.6 7.6 0 1 1 6 17.2" />
+              <path d="M4.2 5.6l.5 4.8 4.7-.8" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -39,6 +39,7 @@ skip_render:
   - DDoS-Test-Lab/**
   - poetry-stats/**
   - ayeria/**
+  - bottled-sunshine/**
 
 
 # Writing
@@ -146,6 +147,7 @@ tag_map:
   HTML: html
   CSS: css
   JavaScript: js
+  Three.js: threejs
   Vue: vue
   PHP: php
   数据库: SQL
