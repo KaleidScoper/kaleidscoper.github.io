@@ -93,6 +93,9 @@ body.darkmode
   border-bottom 1px solid var(--search-divider) !important
   border-radius 14px 14px 0 0 !important
   outline none !important
+  // 对话框打开时会自动聚焦输入框；整圈 focus ring 很丑
+  // 侧栏触发按钮仍保留 :focus-visible 焦点环，供 Tab 导航使用。
+  caret-color var(--color-link)
   box-sizing border-box
   transition background-color 0.3s ease
 
@@ -103,10 +106,6 @@ body.darkmode
 
   &::placeholder
     color var(--search-input-placeholder)
-
-  &:focus-visible
-    outline 2px solid var(--color-link) !important
-    outline-offset -2px
 
 // Close button
 // Lives directly in .local-search (post/search.ejs), so it is always available
