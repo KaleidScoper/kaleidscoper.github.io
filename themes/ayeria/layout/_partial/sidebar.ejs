@@ -32,9 +32,9 @@
   <ul class="nav">
     <li class="nav-item">
       <% if (theme.search){ %>
-      <a class="nav-item-link nav-item-search"  title="<%= __('search') %>">
-        <i class="ri-search-line"></i>
-      </a>
+      <button type="button" class="nav-item-link nav-item-search" title="<%= __('search') %>" aria-label="<%= __('search') %>" aria-controls="search-overlay" aria-expanded="false">
+        <i class="ri-search-line" aria-hidden="true"></i>
+      </button>
       <% } %>
       <% if (theme.rss){ %>
       <a class="nav-item-link" target="_blank" href="<%- url_for(theme.rss) %>" title="<%= __('rss_feed') %>">

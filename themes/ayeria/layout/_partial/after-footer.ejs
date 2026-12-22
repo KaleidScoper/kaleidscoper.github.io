@@ -2,7 +2,7 @@
 <%- js('/js/lazyload.min') %>
 
 <!-- Tocbot -->
-<% if (theme.toc && is_post() && !page.no_toc) { %>
+<% if (has_toc()) { %>
   <%- js('/js/tocbot.min') %>
   <script>
     tocbot.init({
@@ -10,7 +10,10 @@
       contentSelector: ".article-entry",
       headingSelector: "h1, h2, h3, h4, h5, h6",
       hasInnerContainers: true,
-      scrollSmooth: true,
+      // 本主题的滚动容器是 main，不是 window。tocbot 的 scrollSmooth 只会
+      // 调用 window.scrollTo 并冻结高亮；关闭后由原生锚点滚动 main，tocbot
+      // 的 scroll 监听会正常更新 is-active-link。
+      scrollSmooth: false,
       scrollContainer: "main",
       positionFixedSelector: ".tocbot",
       positionFixedClass: "is-position-fixed",
@@ -34,7 +37,9 @@
 
 <script src="https://cdn.staticfile.org/jquery-modal/0.9.2/jquery.modal.min.js"></script>
 <link rel="stylesheet" href="https://cdn.staticfile.org/jquery-modal/0.9.2/jquery.modal.min.css" />
+<% if (has_album_gallery()) { %>
 <script src="https://cdn.staticfile.org/justifiedGallery/3.8.1/js/jquery.justifiedGallery.min.js"></script>
+<% } %>
 
 <%- js('dist/main') %>
 

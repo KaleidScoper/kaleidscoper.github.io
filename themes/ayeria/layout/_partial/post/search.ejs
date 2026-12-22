@@ -1,4 +1,5 @@
-<div class="local-search local-search-plugin">
-  <input type="search" id="local-search-input" class="local-search-input" placeholder="Search...">
-  <div id="local-search-result" class="local-search-result"></div>
+<div class="local-search local-search-plugin" data-search-index="<%- url_for((config.search && config.search.path) || 'search.xml') %>">
+  <input type="search" id="local-search-input" class="local-search-input" placeholder="Search..." aria-label="<%= __('search') %>" autocomplete="off" spellcheck="false">
+  <button type="button" class="local-search-close" id="local-search-close" aria-label="<%= __('close') %>"></button>
+  <div id="local-search-result" class="local-search-result" role="region" aria-live="polite" aria-label="<%= __('search') %>"></div>
 </div>

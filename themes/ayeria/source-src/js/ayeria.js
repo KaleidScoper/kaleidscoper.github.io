@@ -1,43 +1,4 @@
 (function ($) {
-  // Search
-  let $searchWrap = $(".search-form-wrap"),
-    isSearchAnim = false,
-    searchAnimDuration = 200;
-
-  const startSearchAnim = () => {
-    isSearchAnim = true;
-  };
-
-  const stopSearchAnim = (callback) => {
-    setTimeout(function () {
-      isSearchAnim = false;
-      callback && callback();
-    }, searchAnimDuration);
-  };
-
-  $(".nav-item-search").on("click", () => {
-    if (isSearchAnim) return;
-    startSearchAnim();
-    $searchWrap.addClass("on");
-    stopSearchAnim(function () {
-      $(".local-search-input").focus();
-    });
-  });
-
-  $(document).on("mouseup", (e) => {
-    const _con = $(".local-search");
-    if (!_con.is(e.target) && _con.has(e.target).length === 0) {
-      $searchWrap.removeClass("on");
-    }
-  });
-
-  // Not recommended in mobile, /search.xml is actually large.
-  if ($(".local-search").length) {
-    $.getScript("/js/search.js", function () {
-      searchFunc("/search.xml", "local-search-input", "local-search-result");
-    });
-  }
-
   // Mobile Detect
   const isMobile = {
     Android: function () {
@@ -72,10 +33,17 @@
   });
 
   // JustifiedGallery
-  $("#gallery").justifiedGallery({
-    rowHeight: 200,
-    margins: 5,
-  });
+  // Optional `albums` feature: after-footer.ejs only loads the plugin when
+  // an album gallery exists. Guarding both conditions keeps a missing CDN from
+  // aborting the rest of this single IIFE bundle.
+  if ($.fn.justifiedGallery) {
+    $(".justified-gallery").each(function () {
+      $(this).justifiedGallery({
+        rowHeight: 200,
+        margins: 5,
+      });
+    });
+  }
 
   // ScrollDown
   $(document).ready(function ($) {
@@ -169,7 +137,15 @@
     rewardPreviousFocus = document.activeElement;
     $("#mask").addClass("active");
     $modal.removeAttr("inert").addClass("visible");
-    $modal.find(".reward-close").trigger("focus");
+    // Focus only works after the visibility transition has started; two frames
+    // keep the whole focus trap alive for keyboard users.
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        if ($modal.hasClass("visible")) {
+          $modal.find(".reward-close").trigger("focus");
+        }
+      });
+    });
   });
 
   $(document).on("click", "#reward .reward-close, #mask", closeReward);
@@ -221,6 +197,10 @@
 
   // DarkMode
   // 默认为暗色模式，只有明确设置为亮色时才切换
+  function giscusTheme() {
+    return document.body.classList.contains("darkmode") ? "dark" : "light";
+  }
+
   function setGiscusTheme(theme) {
     var iframe = document.querySelector("iframe.giscus-frame");
     if (iframe) {
@@ -231,26 +211,63 @@
     }
   }
 
+  // The markup no longer hardcodes data-theme="dark": giscus is inserted here
+  // after the saved theme has been restored, so the first iframe load already
+  // has the right theme. A first-message sync also covers toggles that happen
+  // while the async iframe is still loading.
+  function initGiscus() {
+    var host = document.querySelector(".giscus-container[data-giscus-config]");
+    if (!host) return;
+
+    var config;
+    try {
+      config = JSON.parse(host.getAttribute("data-giscus-config"));
+    } catch (error) {
+      return;
+    }
+
+    var script = document.createElement("script");
+    script.src = "https://giscus.app/client.js";
+    Object.keys(config).forEach(function (key) {
+      script.setAttribute("data-" + key, config[key]);
+    });
+    script.setAttribute("data-theme", giscusTheme());
+    script.setAttribute("crossorigin", "anonymous");
+    script.async = true;
+    host.appendChild(script);
+  }
+
   if (localStorage.getItem("darkmode") == 0) {
     $("body").removeClass("darkmode");
     $("#todark i").removeClass("ri-sun-line").addClass("ri-moon-line");
-    setGiscusTheme("light");
   } else {
     // 默认已经是 darkmode class，无需添加，只更新图标
     $("#todark i").removeClass("ri-moon-line").addClass("ri-sun-line");
-    setGiscusTheme("dark");
   }
+
+  initGiscus();
+
+  var giscusSynced = false;
+  window.addEventListener("message", function (event) {
+    if (event.origin !== "https://giscus.app") return;
+    if (!event.data || typeof event.data !== "object" || !event.data.giscus) return;
+    if (!giscusSynced) {
+      giscusSynced = true;
+      setGiscusTheme(giscusTheme());
+    }
+  });
+
   $("#todark").on("click", () => {
     if (localStorage.getItem("darkmode") == 0) {
       $("body").addClass("darkmode");
       $("#todark i").removeClass("ri-moon-line").addClass("ri-sun-line");
       localStorage.setItem("darkmode", 1);
-      setGiscusTheme("dark");
+      setGiscusTheme(giscusTheme());
     } else {
       $("body").removeClass("darkmode");
       $("#todark i").removeClass("ri-sun-line").addClass("ri-moon-line");
       localStorage.setItem("darkmode", 0);
-      setGiscusTheme("light");
+      setGiscusTheme(giscusTheme());
     }
   });
 

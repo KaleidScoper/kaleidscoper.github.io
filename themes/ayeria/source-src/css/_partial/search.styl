@@ -104,9 +104,13 @@ body.darkmode
   &::placeholder
     color var(--search-input-placeholder)
 
+  &:focus-visible
+    outline 2px solid var(--color-link) !important
+    outline-offset -2px
+
 // Close button
-// search.js inserts this button inside .local-search-result, so the result
-// area must not establish a positioning context; anchor it to .local-search.
+// Lives directly in .local-search (post/search.ejs), so it is always available
+// to close the dialog instead of only clearing the query.
 .local-search-close
   position absolute !important
   top 0.9rem !important
@@ -128,10 +132,18 @@ body.darkmode
   &:hover
     background var(--search-close-hover) !important
 
+  &:focus-visible
+    outline 2px solid var(--color-link) !important
+    outline-offset 2px
+
   &::before
     content '\eb52'
     font-family remixicon
     font-size 130% !important
+
+.nav-item-search:focus-visible
+  outline 2px solid var(--color-link)
+  outline-offset -2px
 
 // Results area
 .local-search-result
