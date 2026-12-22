@@ -69,7 +69,7 @@ body.darkmode
   position absolute
   top 100%
   right 0
-  z-index 10
+  z-index var(--z-dropdown)
   width 220px
   background var(--share-wrap-bg)
   border 1px solid var(--share-wrap-border)
@@ -160,7 +160,7 @@ body.darkmode
   position fixed
   top 50%
   left 50%
-  z-index 9999
+  z-index var(--z-overlay-dialog)
   width 220px
   max-width 92vw
   padding 28px 24px 24px
@@ -234,7 +234,7 @@ body.darkmode
   left 0
   top 0
   background var(--share-mask-bg)
-  z-index 999
+  z-index var(--z-overlay-backdrop)
   visibility hidden
   opacity 0
   pointer-events none

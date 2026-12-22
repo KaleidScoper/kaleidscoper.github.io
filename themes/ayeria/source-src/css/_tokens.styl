@@ -61,3 +61,21 @@ body.darkmode
   --fn-text                dark-fn-text
   --fn-marker              dark-fn-marker
   --fn-sep                 var(--color-border)  // 暗色发丝线与边框同值同角色，直接引用
+
+// ─── 层级（z-index） ───────────────────────────────────────────────────────────
+// 跨组件比较的全局层级集中在此。组件内部的局部遮挡（如下拉箭头、按钮）仍可
+// 使用小整数，但不要为“盖住别人”再引入新的千位数。
+// 所有视口级浮层都渲染在 layout.ejs 的 #overlay-root 内；该根节点自身建立
+// 一个高于页面的层叠上下文，浮层只需在根内按 backdrop < dialog 排序。
+:root
+  --z-content             1
+  --z-sidebar             10
+  --z-dropdown            15
+  --z-toc                 20
+  --z-popover             30
+  --z-progress            35
+  --z-float               40
+  --z-overlay-root        100
+  --z-effect              110
+  --z-overlay-backdrop    1
+  --z-overlay-dialog      2

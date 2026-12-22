@@ -115,7 +115,7 @@
 
 .footnote-popover
   position fixed
-  z-index 997          // 高于正文与目录（996），低于各类弹窗（9998+）
+  z-index var(--z-popover)  // 高于目录（--z-toc），低于浮动按钮与浮层
   // min() 与 Stylus 内置函数同名，裸写会被求值并报 CoercionError，必须 unquote
   max-width unquote("min(32rem, calc(100vw - 3rem))")
   padding .9rem 1.4rem

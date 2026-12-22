@@ -1,0 +1,7 @@
+<div id="overlay-root">
+  <%- partial('search-overlay') %>
+  <% if (theme.share_enable && (is_post() || page.layout === 'page')) { %>
+    <%- partial('share-overlay') %>
+  <% } %>
+  <%- partial('modal') %>
+</div>

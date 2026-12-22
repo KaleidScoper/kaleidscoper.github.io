@@ -5,6 +5,13 @@
   position relative
   overflow hidden
 
+// 所有视口级浮层的唯一挂载点（见 layout.ejs → _partial/overlays.ejs）。
+// 放在 .content 与 .sidebar 之外，避免被它们的层叠上下文困住；同时避开
+// 移动端 .content 的 transform，否则 position:fixed 会改为相对正文滚动。
+#overlay-root
+  position relative
+  z-index var(--z-overlay-root)
+
 .cover
   position relative
   padding 0
@@ -12,7 +19,7 @@
   text-align center
   .forkMe
     position absolute
-    z-index 999
+    z-index 2
     top 0
     right 0
 
@@ -22,7 +29,7 @@
 
 .content
   position relative
-  z-index 1
+  z-index var(--z-content)
   margin-left 0
   height 100%
   width 100%
@@ -34,7 +41,7 @@
 
 .sidebar
   position fixed
-  z-index 9
+  z-index var(--z-sidebar)
   left - aside-width
   bottom 0
   width aside-width

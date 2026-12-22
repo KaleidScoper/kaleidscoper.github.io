@@ -49,7 +49,8 @@ body.darkmode
   align-items flex-start
   justify-content center
   padding-top 12vh
-  z-index 9999
+  // 挂在 #overlay-root 内；相对遮罩/弹窗的排序只使用根内的小整数。
+  z-index var(--z-overlay-dialog)
   opacity 0
   visibility hidden
   transition opacity 0.25s ease, visibility 0.25s ease !important
