@@ -57,7 +57,7 @@ themes/ayeria/      自研主题源码（直接修改此处）
 
 ## 内容规范
 
-文章格式与脚注规范见 [doc/blog-post-format-standard.md](doc/blog-post-format-standard.md)：解释性/补充性括号改写为脚注；脚注文本不加句号，让注文在视觉上区别于正文（只是排版选择，不是内容禁忌）；语气、节奏、对译、缩写、读音、规格等不宜作脚注的括号保留。
+写或修改 `source/_posts/` 下的文章前，加载 `blog-post-format` skill；其完整规则见 [.agents/skills/blog-post-format/SKILL.md](.agents/skills/blog-post-format/SKILL.md)。
 
 ## 笔记仓库（NotesHub）
 
