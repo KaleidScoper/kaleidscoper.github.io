@@ -22,3 +22,11 @@
 本网站为单仓库，工程文件与站点不分离，push不提交本地生成的静态网站`public`，以期能在任何设备上更新网站。
 
 构建方法：GitHub Page -> Action，具体代码位于`\.github\workflows\pages.yml`
+
+## 许可协议
+
+本仓库采用多协议划分，不同目录与内容适用以下许可协议：
+
+- **仓库自建代码、脚本与配置**（除下述主题与博文内容外）：采用 **GNU General Public License v3.0 (GPLv3)**，完整协议文本见根目录 [LICENSE](LICENSE)。
+- **博客文章与原创图文内容**（`source/_posts/` 等正文内容）：采用 **CC BY-SA 4.0**（知识共享署名-相同方式共享 4.0 国际许可协议）。
+- **博客主题目录**（`themes/ayeria/`）：**明确排除**在根目录 GPLv3 授权范围之外，沿用原主题的 **SATA License**（见 [themes/ayeria/LICENSE](themes/ayeria/LICENSE)）。
