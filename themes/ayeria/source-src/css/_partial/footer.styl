@@ -48,3 +48,29 @@
   animation-fill-mode: none;
   animation-play-state: running;
   animation-name: footerHeartBeat;
+
+.site-copyright
+  li
+    .site-copyright-link,
+    .site-copyright-text
+      display inline-flex
+      align-items center
+      gap 0.35em
+      color inherit
+      opacity 0.85
+      transition opacity 0.2s ease
+      span
+        margin-right 0
+    .site-copyright-link:hover
+      opacity 1
+      text-decoration underline
+      text-underline-offset 3px
+    .site-copyright-icons
+      display inline-flex
+      align-items center
+      gap 0.2em
+      svg
+        width 1.05em
+        height 1.05em
+        flex-shrink 0
+        display block

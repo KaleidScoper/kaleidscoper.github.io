@@ -77,7 +77,7 @@ nav_text:
 toc: true
 
 # 文章中的图片是否支持点击放大
-image_viewer: true
+image_viewer: false
 
 # https://github.com/willin/hexo-wordcount
 # 是否开启字数统计(关闭请设置enable为false)
@@ -85,7 +85,7 @@ image_viewer: true
 word_count:
   enable: true
   # 只在文章详情显示(不在首页显示)
-  only_article_visit: true
+  only_article_visit: false
 
 # 打赏
 # reward_type: 0-关闭 | 1-文章 front-matter 中 reward:true 才显示 | 2-所有文章显示
@@ -126,8 +126,15 @@ reward:
           qrcode: "/images/reward/USDT-TRC20.webp"
 
 # 版权声明
-# 版权声明type设定：0-关闭版权声明； 1-文章对应的md文件里有copyright: true属性，才有版权声明； 2-所有文章均有版权声明
+# 文章级版权声明type设定：0-关闭版权声明； 1-文章对应的md文件里有copyright: true属性，才有版权声明； 2-所有文章均有版权声明
 copyright_type: 0
+# 站点级版权声明：0-关闭；1-开启且使用如下内容
+# 未配置此项或 enable 为 0 时，页脚默认不显示
+site_copyright:
+  enable: 1
+  icons: "cc by sa" # 按空格组合渲染单色 SVG 图标（支持 cc / by / sa / nc / nd / 0），留空则不显示图标
+  text: "CC BY-SA 4.0"
+  url: "https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans" # 留空则渲染为纯文本
 
 # 是否启用搜索
 # 需要安装hexo-generator-searchdb(https://github.com/theme-next/hexo-generator-searchdb)

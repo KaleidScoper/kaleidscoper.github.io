@@ -7,6 +7,38 @@
         <i class="ri-heart-fill heart_icon"></i> <%= config.author || config.title %>
       </li>
     </ul>
+    <% if (theme.site_copyright && (theme.site_copyright.enable === 1 || theme.site_copyright.enable === true)) { %>
+    <%
+      var scIconsRaw = theme.site_copyright.icons !== undefined ? String(theme.site_copyright.icons) : 'cc by sa';
+      var scIconKeys = scIconsRaw.trim() ? scIconsRaw.trim().toLowerCase().split(/\s+/) : [];
+      var scText = theme.site_copyright.text || 'CC BY-SA 4.0';
+      var scUrl = theme.site_copyright.url !== undefined ? theme.site_copyright.url : 'https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hans';
+      var ccSvgMap = {
+        cc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10.5 9.8a2.6 2.6 0 1 0 0 4.4M16.2 9.8a2.6 2.6 0 1 0 0 4.4" stroke-linecap="round"/></svg>',
+        by: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="8.5" r="1.5" fill="currentColor" stroke="none"/><path d="M9.5 12.2c0-.7.5-1.2 1.2-1.2h2.6c.7 0 1.2.5 1.2 1.2V15h-1v3h-3v-3h-1z" fill="currentColor" stroke="none"/></svg>',
+        sa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7.5a4.5 4.5 0 1 1-4.1 2.7" stroke-linecap="round"/><polyline points="6.5 9 8 11.2 10.4 9.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+        nc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M14.2 9.2c-.5-.6-1.3-.9-2.2-.9-1.4 0-2.4.8-2.4 1.9 0 1 .7 1.5 2.2 1.8 1.5.3 2.4.8 2.4 1.9 0 1.2-1 2-2.5 2-1 0-1.9-.3-2.5-1M12 6.8v10.4" stroke-linecap="round"/><line x1="6.5" y1="6.5" x2="17.5" y2="17.5" stroke-linecap="round"/></svg>',
+        nd: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="8" y1="10" x2="16" y2="10" stroke-linecap="round"/><line x1="8" y1="14" x2="16" y2="14" stroke-linecap="round"/></svg>',
+        '0': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="3.2" ry="4.8"/><line x1="9.6" y1="15.2" x2="14.4" y2="8.8" stroke-linecap="round"/></svg>'
+      };
+      var scIconsHtml = scIconKeys.map(function (k) { return ccSvgMap[k] || ''; }).join('');
+    %>
+    <ul class="site-copyright">
+      <li>
+        <% if (scUrl) { %>
+        <a class="site-copyright-link" href="<%= scUrl %>" target="_blank" rel="license noopener noreferrer">
+          <% if (scIconsHtml) { %><span class="site-copyright-icons"><%- scIconsHtml %></span><% } %>
+          <span><%= scText %></span>
+        </a>
+        <% } else { %>
+        <span class="site-copyright-text">
+          <% if (scIconsHtml) { %><span class="site-copyright-icons"><%- scIconsHtml %></span><% } %>
+          <span><%= scText %></span>
+        </span>
+        <% } %>
+      </li>
+    </ul>
+    <% } %>
     <ul>
       <li>
         <% if (theme.pageFooter){ %>
