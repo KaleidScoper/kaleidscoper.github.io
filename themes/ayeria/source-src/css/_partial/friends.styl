@@ -1,39 +1,136 @@
-// friends
-\:root
-  --friend-link-bg: var(--color-link-subtle)
-  --friend-link-hover-bg: rgba(27, 111, 158, .14)
-  --friend-link-text: var(--color-text)
+// 友情链接：分章目录
+// 页面标题沿用 .page-type-title，与其他页面保持一致。
 
-body.darkmode
-  --friend-link-bg: var(--color-link-subtle)
-  --friend-link-hover-bg: rgba(90, 168, 216, .28)
-  --friend-link-text: var(--color-text)
+:root
+  --friends-hairline: unquote("color-mix(in srgb, currentColor 12%, transparent)")
 
-#friends_link
-    .friends_li
-        list-style none
-        float left
-        a
-            padding 15px 25px
-            display flex
-            align-items center
-            justify-content space-between
-            font-size 17px
-            text-decoration none
-            background-color var(--friend-link-bg)
-            color var(--friend-link-text)
-            border-radius 6px
-            margin-right 20px
-            margin-bottom 20px
-            img
-                display inline-block
-                width 40px
-                height 40px
-                border-radius 50%
-                margin-right 10px
-            i
-                font-size 25px
-                width 40px
-                height 40px
-            &:hover
-                background-color var(--friend-link-hover-bg)
+.friends-page
+  padding-bottom 9.6rem
+
+.friends-chapters
+  margin 0
+
+.friends-chapter + .friends-chapter
+  margin-top 2.5rem
+
+.friends-chapter-head
+  display block
+  margin-bottom .2rem
+  font-family font-family-sans
+
+.friends-chapter-title
+  margin 0
+  color var(--color-text)
+  // 使用友链站点标题的字体风格；字号略大一级以保留章节层级。
+  font-family font-family-serif
+  font-size 1.8rem
+  font-weight 500
+  line-height 1.4
+  letter-spacing .015em
+
+.friends-list
+  margin 0
+  padding 0
+  border-bottom 1px solid var(--friends-hairline)
+  list-style none
+
+.friends-item + .friends-item
+  border-top 1px solid var(--friends-hairline)
+
+.friends-link
+  display grid
+  grid-template-columns 3.8rem minmax(0, 1fr) 1.8rem
+  align-items center
+  column-gap 1.3rem
+  padding 1.5rem 0
+  color var(--color-text)
+  text-decoration none
+  transition color .22s ease
+  &:focus-visible
+    border-radius 6px
+    outline 2px solid var(--color-link)
+    outline-offset 3px
+
+.friends-avatar
+  display inline-flex
+  align-items center
+  justify-content center
+  width 3.8rem
+  height 3.8rem
+  img
+    display block
+    width 100%
+    height 100%
+    object-fit contain
+    filter var(--image-brightness)
+    transition filter .3s ease
+  i
+    color var(--color-text-secondary)
+    font-size 1.9rem
+    line-height 1
+
+.friends-copy
+  display flex
+  min-width 0
+  flex-direction column
+  gap .5rem
+
+.friends-name
+  color var(--color-text)
+  font-family font-family-serif
+  font-size 1.65rem
+  font-weight 500
+  line-height 1.4
+  letter-spacing .015em
+  transition color .22s ease
+
+.friends-domain
+  overflow hidden
+  color var(--color-text-secondary)
+  font-family font-family-sans
+  font-size 1.15rem
+  line-height 1.35
+  letter-spacing .01em
+  text-overflow ellipsis
+  white-space nowrap
+
+.friends-arrow
+  display inline-flex
+  align-items center
+  justify-content center
+  width 1.8rem
+  height 1.8rem
+  color var(--color-text-secondary)
+  transition color .22s ease, transform .22s ease
+  i
+    font-size 1.7rem
+    line-height 1
+
+.friends-link:hover,
+.friends-link:focus-visible
+  .friends-name
+    color var(--color-link)
+  .friends-arrow
+    color var(--color-link)
+    transform translate(2px, -2px)
+
+@media (max-width: 768px)
+  .friends-page
+    padding-bottom 7.6rem
+
+  .friends-chapter + .friends-chapter
+    margin-top 2.4rem
+
+  .friends-link
+    column-gap 1.1rem
+    padding 1.4rem 0
+
+  .friends-name
+    font-size 1.6rem
+
+@media (prefers-reduced-motion: reduce)
+  .friends-link,
+  .friends-name,
+  .friends-arrow,
+  .friends-avatar img
+    transition none

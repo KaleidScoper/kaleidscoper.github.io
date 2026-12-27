@@ -1,20 +1,95 @@
-<section class="outer">
-    <% if(theme.friends_link && theme.friends_link.length != 0){ %>
+<%
+    var friends = theme.friends_link || {};
+    var friendNames = Object.keys(friends);
+    var configuredCategories = Array.isArray(theme.friends_categories) ? theme.friends_categories : [];
+    var groups = [];
+    var groupMap = {};
+    var unclassified = [];
+    var hasAnyCategory = configuredCategories.length > 0;
+
+    function addGroup(name) {
+        if (Object.prototype.hasOwnProperty.call(groupMap, name)) {
+            return groupMap[name];
+        }
+        var group = { name: name, items: [] };
+        groupMap[name] = group;
+        groups.push(group);
+        return group;
+    }
+
+    configuredCategories.forEach(function (name) {
+        if (typeof name !== 'string') {
+            return;
+        }
+        var trimmed = name.trim();
+        if (trimmed) {
+            addGroup(trimmed);
+        }
+    });
+
+    friendNames.forEach(function (name) {
+        var friend = friends[name];
+        if (!friend || typeof friend !== 'object') {
+            return;
+        }
+        var category = typeof friend.category === 'string' ? friend.category.trim() : '';
+        var item = { name: name, data: friend };
+        if (category) {
+            hasAnyCategory = true;
+            addGroup(category).items.push(item);
+        } else {
+            unclassified.push(item);
+        }
+    });
+
+    if (unclassified.length) {
+        if (hasAnyCategory) {
+            addGroup('其他站点').items.push.apply(addGroup('其他站点').items, unclassified);
+        } else {
+            groups.push({ name: '', items: unclassified });
+        }
+    }
+
+    var visibleGroups = groups.filter(function (group) {
+        return group.items.length > 0;
+    });
+%>
+<section class="outer friends-page">
     <h1 class="page-type-title"><%= __('friends') %></h1>
-    <ul id="friends_link">
-        <% for (var i in theme.friends_link){ %>
-        <li class="friends_li">
-            <a href="<%- url_for(theme.friends_link[i].url) %>" target="_blank" class="search-title"
-                <% if (theme.friends_link[i].description){ %>title="<%= theme.friends_link[i].description %>" <% } %>>
-                <% if (theme.friends_link[i].img){ %>
-                <img src="<%- url_for(theme.friends_link[i].img) %>">
-                <% } else { %>
-                <i class="ri-user-fill"></i>
-                <% } %>
-                <%= i %>
-            </a>
-        </li>
-        <% } %>
-    </ul>
-    <%}%>
+    <% if (visibleGroups.length) { %>
+    <div class="friends-chapters">
+        <% visibleGroups.forEach(function (group, chapterIndex) { %>
+        <section class="friends-chapter"<% if (group.name) { %> aria-labelledby="friends-chapter-title-<%= chapterIndex %>"<% } %>>
+            <% if (group.name) { %>
+            <header class="friends-chapter-head">
+                <h2 class="friends-chapter-title" id="friends-chapter-title-<%= chapterIndex %>"><%= group.name %></h2>
+            </header>
+            <% } %>
+            <ul class="friends-list">
+                <% group.items.forEach(function (item) {
+                    var friend = item.data;
+                    var displayUrl = url_for(friend.url || '').replace(/^https?:\/\//, '').replace(/\/$/, '');
+                %>
+                <li class="friends-item">
+                    <a class="friends-link" href="<%- url_for(friend.url || '#') %>" target="_blank" rel="noopener noreferrer"<% if (friend.description) { %> title="<%= friend.description %>"<% } %>>
+                        <span class="friends-avatar">
+                            <% if (friend.img) { %>
+                            <img src="<%- url_for(friend.img) %>" alt="" loading="lazy" decoding="async">
+                            <% } else { %>
+                            <i class="ri-user-fill" aria-hidden="true"></i>
+                            <% } %>
+                        </span>
+                        <span class="friends-copy">
+                            <span class="friends-name"><%= item.name %></span>
+                            <span class="friends-domain"><%= displayUrl %></span>
+                        </span>
+                        <span class="friends-arrow" aria-hidden="true"><i class="ri-arrow-right-up-line"></i></span>
+                    </a>
+                </li>
+                <% }); %>
+            </ul>
+        </section>
+        <% }); %>
+    </div>
+    <% } %>
 </section>

@@ -224,46 +224,74 @@ gongan:
   text: "浙公网安备01234567890123号" #公安备案信息
 
 # 友情链接
+# 分类顺序按此列表显示；未列出的分类排在已列分类之后，缺省分类归入末尾“其他站点”。
+friends_categories:
+  - 朋友们的小站
+  - 我参与的项目
+  - 特别鸣谢
+
 friends_link:
+
+  mloLuyu's Blog:
+    url: https://blog.mloluyu.uno
+    img: /images/friends/mloluyu.webp
+    description: 记录魔法、人偶与生活的碎片
+    category: 朋友们的小站
+
+  lup9304 的博客:
+    url: https://lup9304.github.io/
+    img: /images/lup9304.jpg
+    category: 朋友们的小站
 
   Ayeria 主题: #网站名称
     #网站地址
     url: https://kaleidscoper.github.io/ayeria/
     #网站图片(可忽略不写)
     img: /images/ayeria.svg
+    category: 我参与的项目
 
   安徽大学 Minecraft 社区:
     url: http://mc.ahumc.top/
     img: /images/ahumc.png
-
-  法里达的歌单:
-    url: https://fareeda.songlist.cc/
-    img: /waifu/img/fareeda.jpg
-
-  星月号:
-    url: https://xmoe.moe/
-    img: /images/xmoon.png
-
-  mloLuyu's Blog:
-    url: https://blog.mloluyu.uno
-    img: https://varia.mloluyu.uno/mloluyu/images/raw/branch/main/mloluyu.png
-    description: 记录魔法、人偶与生活的碎片
+    category: 我参与的项目
 
   杭州泛美:
     url: https://www.pasrcglobal.com/
     img: /images/PASRC.png
-  
-  Unia 智能笔记:
+    category: 我参与的项目
+
+  Unia 由你笔记:
     url: https://unia.college/
     img: /images/unialogo.png
+    category: 我参与的项目
 
-  lup9304 的博客:
-    url: https://lup9304.github.io/
-    img: /images/lup9304.jpg
+  DeepSeek Harness:
+    url: https://www.deepseek.com/harness/
+    img: /images/friends/deepseek-harness.svg
+    category: 特别鸣谢
 
-  Open SLUM:
-    url: https://open-slum.org
-    img: /images/open-slum-logo.png
+  Antigravity:
+    url: https://antigravity.google/
+    img: /images/friends/antigravity.png
+    category: 特别鸣谢
+
+  Claude Code:
+    url: https://claude.com/product/claude-code
+    img: /images/friends/claude-code.png
+    category: 特别鸣谢
+
+  # 以下三个暂时注释掉，不显示在页面上：
+  # 法里达的歌单:
+  #   url: https://fareeda.songlist.cc/
+  #   img: /waifu/img/fareeda.jpg
+  #
+  # 星月号:
+  #   url: https://xmoe.moe/
+  #   img: /images/xmoon.png
+  #
+  # Open SLUM:
+  #   url: https://open-slum.org
+  #   img: /images/open-slum-logo.png
 
 
 # ============================================================
