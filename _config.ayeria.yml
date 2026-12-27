@@ -280,18 +280,15 @@ friends_link:
     img: /images/friends/claude-code.png
     category: 特别鸣谢
 
-  # 以下三个暂时注释掉，不显示在页面上：
+  Open SLUM:
+    url: https://open-slum.org
+    img: /images/open-slum-logo.png
+    category: 特别鸣谢
+
+  # 以下暂时注释掉，不显示在页面上：
   # 法里达的歌单:
   #   url: https://fareeda.songlist.cc/
   #   img: /waifu/img/fareeda.jpg
-  #
-  # 星月号:
-  #   url: https://xmoe.moe/
-  #   img: /images/xmoon.png
-  #
-  # Open SLUM:
-  #   url: https://open-slum.org
-  #   img: /images/open-slum-logo.png
 
 
 # ============================================================
