@@ -47,7 +47,7 @@ profile_hats:
       <i class="ri-mail-fill" aria-hidden="true"></i>
     </a>
   </nav>
-  <div class="glass-card" style="--bg-image: url('/images/about-background.jpg')">
+  <div class="glass-card" style="--bg-image: url('/images/about-background.webp')">
   <div class="profile-peek" role="img" aria-label="中国球探头说 Ni hao."></div>
   <div class="profile-portrait">
     {% if profile_hats | length %}

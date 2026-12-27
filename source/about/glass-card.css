@@ -12,10 +12,6 @@
 }
 
 .glass-card {
-  --glass-bg: rgba(255, 255, 255, 0.1);
-  --glass-border: rgba(255, 255, 255, 0.2);
-  --glass-shadow: rgba(31, 38, 135, 0.37);
-  --glass-overlay: rgba(255, 255, 255, 0.1);
   --avatar-border: rgba(255, 255, 255, 0.3);
   --profile-name-color: #ffffff;
   --profile-title-color: #e9ecef;
@@ -24,12 +20,8 @@
   --hat-label-color: #fff;
   --hat-label-shadow: rgba(0, 0, 0, 0.7);
 
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  border-radius: 20px;
   padding: 30px;
   margin: 0 0 20px;
-  box-shadow: 0 8px 32px 0 var(--glass-shadow);
   display: flex;
   align-items: center;
   gap: 30px;
@@ -39,10 +31,6 @@
 }
 
 body.darkmode .glass-card {
-  --glass-bg: rgba(42, 47, 58, 0.6);
-  --glass-border: rgba(255, 255, 255, 0.15);
-  --glass-shadow: rgba(0, 0, 0, 0.6);
-  --glass-overlay: rgba(42, 47, 58, 0.4);
   --avatar-border: rgba(255, 255, 255, 0.2);
   --profile-name-color: #f0f0f0;
   --profile-title-color: #c0c0c0;
@@ -61,28 +49,12 @@ body.darkmode .glass-card {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  border-radius: inherit;
   z-index: 0;
-}
-
-.glass-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--glass-overlay);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-radius: inherit;
-  z-index: 1;
-  pointer-events: none;
 }
 
 .glass-card > * {
   position: relative;
-  z-index: 2;
+  z-index: 1;
 }
 
 .glass-card .profile-peek {
