@@ -1,37 +1,17 @@
 // Search modal — glass-morphism overlay design
-// Uses CSS custom properties for light/dark mode.
+// 文本、表面、边框等共享角色直接取 _tokens.styl 的全局语义变量；
+// 这里只保留搜索组件独有的阴影、遮罩与关闭按钮悬停色。
 
-// Light mode variables
+// Component-specific variables
 \:root
-  --search-bg: #ffffff
-  --search-border: rgba(0, 0, 0, 0.08)
   --search-shadow: rgba(0, 0, 0, 0.12)
-  --search-input-bg: #f5f6f8
-  --search-input-text: #333333
-  --search-input-placeholder: #999999
-  --search-title-color: #1a1a1a
-  --search-text-color: #555555
-  --search-divider: #eeeeee
   --search-overlay: rgba(0, 0, 0, 0.35)
-  --search-close-bg: #e8e8e8
   --search-close-hover: #d0d0d0
-  --search-close-color: #666666
 
-// Dark mode variables
 body.darkmode
-  --search-bg: dark-surface
-  --search-border: rgba(255, 255, 255, 0.06)
   --search-shadow: rgba(0, 0, 0, 0.4)
-  --search-input-bg: dark-bg
-  --search-input-text: dark-text
-  --search-input-placeholder: #777777
-  --search-title-color: #e0e0e0
-  --search-text-color: dark-text-secondary
-  --search-divider: dark-border
   --search-overlay: rgba(0, 0, 0, 0.55)
-  --search-close-bg: dark-border
   --search-close-hover: #4a5060
-  --search-close-color: dark-tag-text
 
 // Overlay backdrop
 .search-form-wrap
@@ -67,9 +47,9 @@ body.darkmode
   max-width 580px
   margin 0 auto
   padding 0 !important
-  background var(--search-bg) !important
+  background var(--color-surface) !important
   border-radius 14px !important
-  box-shadow 0 20px 60px var(--search-shadow), 0 0 0 1px var(--search-border) !important
+  box-shadow 0 20px 60px var(--search-shadow), 0 0 0 1px var(--color-border-subtle) !important
   max-height 68vh
   overflow hidden !important
   transform translateY(-16px) scale(0.97)
@@ -87,10 +67,10 @@ body.darkmode
   padding 1.2rem 3.2rem 1.2rem 1.6rem !important
   margin 0
   font-size 1.5rem !important
-  color var(--search-input-text) !important
-  background var(--search-input-bg) !important
+  color var(--color-text) !important
+  background var(--color-bg) !important
   border none !important
-  border-bottom 1px solid var(--search-divider) !important
+  border-bottom 1px solid var(--color-border-subtle) !important
   border-radius 14px 14px 0 0 !important
   outline none !important
   // 对话框打开时会自动聚焦输入框；整圈 focus ring 很丑
@@ -105,7 +85,7 @@ body.darkmode
     -webkit-appearance none
 
   &::placeholder
-    color var(--search-input-placeholder)
+    color var(--input-placeholder)
 
 // Close button
 // Lives directly in .local-search (post/search.ejs), so it is always available
@@ -119,8 +99,8 @@ body.darkmode
   padding 0 !important
   border none !important
   border-radius 50% !important
-  background var(--search-close-bg) !important
-  color var(--search-close-color) !important
+  background var(--color-border-subtle) !important
+  color var(--color-text-secondary) !important
   cursor pointer
   display flex
   align-items center
@@ -145,6 +125,8 @@ body.darkmode
   outline-offset -2px
 
 // Results area
+// 搜索结果标题与摘要刻意继承正文字体（宋体），以示内容来自内容层；
+// 搜索输入框仍使用界面黑体。
 .local-search-result
   overflow-y auto
   max-height calc(68vh - 4.4rem)
@@ -159,7 +141,7 @@ body.darkmode
 
   li
     padding 1.2rem 0 !important
-    border-bottom 1px solid var(--search-divider) !important
+    border-bottom 1px solid var(--color-border-subtle) !important
 
     &:last-child
       border-bottom none !important
@@ -167,7 +149,7 @@ body.darkmode
     .search-result-title
       font-size 1.5rem !important
       font-weight 600 !important
-      color var(--search-title-color) !important
+      color var(--color-text) !important
       text-decoration none
       display block
       line-height 1.4
@@ -176,7 +158,7 @@ body.darkmode
         color var(--color-link) !important
 
     .search-result
-      color var(--search-text-color) !important
+      color var(--color-text-secondary) !important
       font-size 1.3rem
       line-height 1.6
       padding-top 0.4rem
@@ -202,7 +184,7 @@ body.darkmode .search-result-list li
   text-align center
 
   p
-    color var(--search-text-color) !important
+    color var(--color-text-secondary) !important
     font-size 1.4rem
 
 // Mobile

@@ -31,6 +31,9 @@ dark-fn-marker        = #8d95a3
   --color-link-hover       #145a82
   --color-link-subtle      #d8ebf5  // 蓝色强调的浅色底
   --color-border           border-color
+  --color-border-subtle    rgba(0, 0, 0, .08)
+  // 功能层弹窗的统一表面色，以打赏弹窗为基准；搜索、打赏共用，不再各自取白色。
+  --color-surface          rgba(252, 250, 247, .97)
   --color-warning          #cc3638  // 白字压底 5.06:1、红字压纸底 4.78:1（原 #ea434a 分别只有 3.89 / 3.68）
   --color-tag-bg           tag-color
   --color-tag-text         white
@@ -51,6 +54,8 @@ body.darkmode
   --color-link-hover       #8bc7e8
   --color-link-subtle      rgba(90, 168, 216, .22)
   --color-border           dark-border
+  --color-border-subtle    rgba(255, 255, 255, .09)
+  --color-surface          rgba(dark-surface, .97)
   --color-warning          dark-warning
   --color-tag-bg           dark-tag-bg
   --color-tag-text         dark-tag-text

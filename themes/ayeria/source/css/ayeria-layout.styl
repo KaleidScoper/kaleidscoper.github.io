@@ -36,8 +36,10 @@ if hexo-config('mouse.enable')
   .outer, .wrap
     width: $wrap-width !important
 
-// 移动端：侧边栏全屏展开，内容区跟随偏移
-@media (max-width: 768px)
+// 窄于 960px：80rem 版心两侧已放不下 8rem 侧栏
+// （(960px - 800px) / 2 = 80px），因此 769–959px 与手机一样默认收起侧栏，
+// 由菜单按钮展开；960px 起才恢复桌面端的常驻侧栏。
+@media (max-width: 959px)
   .sidebar
     left: 0
     &.on
