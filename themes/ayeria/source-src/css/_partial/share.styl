@@ -1,38 +1,20 @@
 // Share widget — CSS custom properties for light/dark mode.
 // Icons use a unified muted ink tone by default; brand colours surface only on hover.
+// 文本、表面、边框等共享角色直接取 _tokens.styl 的全局语义变量；
+// 这里只保留分享组件独有的阴影、遮罩、悬停底色与品牌色 tint。
 
 // ─── Light mode ───────────────────────────────────────────────────────────────
 \:root
-  --share-wrap-bg         rgba(250, 248, 245, 0.97)
-  --share-wrap-border     rgba(0, 0, 0, 0.07)
   --share-wrap-shadow     0 6px 20px rgba(0, 0, 0, 0.07)
-  --share-icon-color      #7a7060
   --share-icon-bg-hover   rgba(0, 0, 0, 0.04)
-  --share-trigger-color   var(--color-link)
-  --share-trigger-icon    rgba(27, 111, 158, 0.55)
-  --share-modal-bg        rgba(252, 250, 247, 0.97)
-  --share-modal-border    rgba(0, 0, 0, 0.07)
   --share-modal-shadow    0 8px 32px rgba(0, 0, 0, 0.1)
-  --share-modal-text      #555555
-  --share-modal-close     rgba(0, 0, 0, 0.2)
-  --share-modal-close-hover rgba(0, 0, 0, 0.45)
   --share-mask-bg         rgba(0, 0, 0, 0.4)
 
 // ─── Dark mode ────────────────────────────────────────────────────────────────
 body.darkmode
-  --share-wrap-bg         rgba(dark-surface, .97)
-  --share-wrap-border     rgba(255, 255, 255, 0.09)
   --share-wrap-shadow     0 6px 20px rgba(0, 0, 0, 0.45)
-  --share-icon-color      #999999
   --share-icon-bg-hover   rgba(255, 255, 255, 0.06)
-  --share-trigger-color   var(--color-link)
-  --share-trigger-icon    rgba(90, 168, 216, 0.55)
-  --share-modal-bg        rgba(dark-surface, .99)
-  --share-modal-border    rgba(255, 255, 255, 0.09)
   --share-modal-shadow    0 8px 32px rgba(0, 0, 0, 0.5)
-  --share-modal-text      dark-text
-  --share-modal-close     rgba(255, 255, 255, 0.2)
-  --share-modal-close-hover rgba(255, 255, 255, 0.45)
   --share-mask-bg         rgba(0, 0, 0, 0.65)
 
 // ─── Trigger button ───────────────────────────────────────────────────────────
@@ -47,14 +29,14 @@ body.darkmode
   text-shadow none
   text-decoration none
   width auto
-  color var(--share-trigger-color)
+  color var(--color-link)
   height 28px
   line-height 26px
 
   i
     font-size 18px
     margin-right 5px
-    color var(--share-trigger-icon)
+    color unquote("color-mix(in srgb, var(--color-link) 55%, transparent)")
 
   &:hover
     transform none
@@ -71,8 +53,8 @@ body.darkmode
   right 0
   z-index var(--z-dropdown)
   width 220px
-  background var(--share-wrap-bg)
-  border 1px solid var(--share-wrap-border)
+  background var(--color-surface)
+  border 1px solid var(--color-border-subtle)
   border-radius 8px
   box-shadow var(--share-wrap-shadow)
   -webkit-backdrop-filter blur(8px)
@@ -97,9 +79,9 @@ body.darkmode
     width 10px
     height 10px
     transform rotate(45deg)
-    background var(--share-wrap-bg)
-    border-top 1px solid var(--share-wrap-border)
-    border-left 1px solid var(--share-wrap-border)
+    background var(--color-surface)
+    border-top 1px solid var(--color-border-subtle)
+    border-left 1px solid var(--color-border-subtle)
     z-index 2
 
   .arrow
@@ -120,7 +102,7 @@ body.darkmode
     justify-content center
     margin 4px
     transition all 0.25s ease
-    color var(--share-icon-color)
+    color var(--color-text-secondary)
     width 34px
     height 34px
     background transparent
@@ -165,11 +147,11 @@ body.darkmode
   max-width 92vw
   padding 28px 24px 24px
   text-align center
-  color var(--share-modal-text)
-  background var(--share-modal-bg)
+  color var(--color-text-secondary)
+  background var(--color-surface)
   -webkit-backdrop-filter blur(16px)
   backdrop-filter blur(16px)
-  border 1px solid var(--share-modal-border)
+  border 1px solid var(--color-border-subtle)
   border-radius 12px
   box-shadow var(--share-modal-shadow)
   opacity 0
@@ -195,11 +177,11 @@ body.darkmode
   border-radius 50%
   cursor pointer
   transition background 0.2s ease
-  color var(--share-modal-close)
+  color var(--color-text-secondary)
 
   &:hover
     background var(--share-icon-bg-hover)
-    color var(--share-modal-close-hover)
+    color var(--color-text)
 
   i
     font-size 18px
@@ -209,7 +191,7 @@ body.darkmode
 .wx-modal-caption
   margin 4px 0 16px
   font-size 14px
-  color var(--share-modal-text)
+  color var(--color-text-secondary)
   line-height 1.5
 
 // ─── QR code frame (aligned with .reward-qrcode-wrap) ────────────────────────
@@ -217,7 +199,7 @@ body.darkmode
   display inline-block
   line-height 0
   padding 8px
-  border 1px solid var(--share-modal-border)
+  border 1px solid var(--color-border-subtle)
   border-radius 8px
 
 .wx-qrcode-img
@@ -227,6 +209,7 @@ body.darkmode
 
 // ─── Overlay ──────────────────────────────────────────────────────────────────
 // Uses visibility+opacity transition instead of display:none for smooth fade.
+// 只在微信二维码弹窗打开时由 share.js 添加 .active；下拉面板不会触发全屏模糊。
 #share-mask
   position fixed
   width 100%
@@ -234,6 +217,8 @@ body.darkmode
   left 0
   top 0
   background var(--share-mask-bg)
+  -webkit-backdrop-filter blur(10px)
+  backdrop-filter blur(10px)
   z-index var(--z-overlay-backdrop)
   visibility hidden
   opacity 0
