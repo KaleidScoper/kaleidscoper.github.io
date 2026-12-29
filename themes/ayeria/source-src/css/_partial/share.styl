@@ -9,6 +9,7 @@
   --share-icon-bg-hover   rgba(0, 0, 0, 0.04)
   --share-modal-shadow    0 8px 32px rgba(0, 0, 0, 0.1)
   --share-mask-bg         rgba(0, 0, 0, 0.4)
+  --share-x-color         #000000
 
 // ─── Dark mode ────────────────────────────────────────────────────────────────
 body.darkmode
@@ -16,6 +17,7 @@ body.darkmode
   --share-icon-bg-hover   rgba(255, 255, 255, 0.06)
   --share-modal-shadow    0 8px 32px rgba(0, 0, 0, 0.5)
   --share-mask-bg         rgba(0, 0, 0, 0.65)
+  --share-x-color         #ffffff
 
 // ─── Trigger button ───────────────────────────────────────────────────────────
 .share-btn
@@ -30,6 +32,7 @@ body.darkmode
   text-decoration none
   width auto
   color var(--color-link)
+  font-family font-family-sans
   height 28px
   line-height 26px
 
@@ -112,6 +115,12 @@ body.darkmode
       font-size 20px
       color inherit
 
+    .share-x-icon
+      display block
+      width 18px
+      height 18px
+      fill currentColor
+
     &:hover
       background var(--share-icon-bg-hover)
       transform scale(1.1)
@@ -126,7 +135,7 @@ body.darkmode
     &.douban:hover
       color douban-color
     &.twitter:hover
-      color twitter-color
+      color var(--share-x-color)
     &.facebook:hover
       color facebook-color
     &.copy-link:hover,
