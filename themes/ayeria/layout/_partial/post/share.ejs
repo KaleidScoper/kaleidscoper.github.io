@@ -1,11 +1,14 @@
 <div class="share-btn">
       <span class="share-sns share-outer">
-        <i class="ri-share-forward-line"></i>
+        <i class="ri-share-fill"></i>
         <%- theme.share_text %>
       </span>
       <div class="share-wrap">
         <i class="arrow"></i>
         <div class="share-icons">
+          <a class="copy-link share-sns" href="javascript:;" data-type="copy" title="复制链接" aria-label="复制链接">
+            <i class="ri-link"></i>
+          </a>
           <% if( theme.share_china ){ %>
           <a class="weibo share-sns" href="javascript:;" data-type="weibo">
             <i class="ri-weibo-fill"></i>

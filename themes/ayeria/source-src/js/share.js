@@ -42,6 +42,62 @@ function hideWX() {
   if (mask) mask.classList.remove('active');
 }
 
+function fallbackCopy(text) {
+  var textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.top = '-1000px';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  var ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (e) {}
+  document.body.removeChild(textarea);
+  return ok;
+}
+
+function setCopyState(el, copied) {
+  var icon = el.querySelector('i');
+  if (icon) {
+    icon.classList.toggle('ri-link', !copied);
+    icon.classList.toggle('ri-check-line', copied);
+  }
+  el.classList.toggle('is-copied', copied);
+  var label = copied ? '已复制' : '复制链接';
+  el.setAttribute('aria-label', label);
+  el.setAttribute('title', label);
+}
+
+function copyShareLink(el, url) {
+  var timerKey = '_copyResetTimer';
+  window.clearTimeout(el[timerKey]);
+
+  function done(ok) {
+    if (!ok) {
+      el.setAttribute('aria-label', '复制失败，请手动复制地址栏中的链接');
+      el.setAttribute('title', '复制失败，请手动复制地址栏中的链接');
+      return;
+    }
+    setCopyState(el, true);
+    el[timerKey] = window.setTimeout(function() {
+      setCopyState(el, false);
+    }, 1800);
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(url).then(function() {
+      done(true);
+    }).catch(function() {
+      done(fallbackCopy(url));
+    });
+  } else {
+    done(fallbackCopy(url));
+  }
+}
+
 function handleClick(type, opts) {
   if (type === 'weibo') {
     generate('http://service.weibo.com/share/share.php?url=<%-sUrl%>&title=<%-sTitle%>&pic=<%-sPic%>', opts);
@@ -86,6 +142,11 @@ const share_init = () => {
   // Platform icon clicks — close dropdown then navigate / show modal
   document.querySelectorAll('.share-sns[data-type]').forEach(function(el) {
     el.addEventListener('click', function() {
+      if (el.getAttribute('data-type') === 'copy') {
+        // Keep the dropdown open so the icon can switch to its copied state.
+        copyShareLink(el, sUrl);
+        return;
+      }
       closeDropdown();
       handleClick(el.getAttribute('data-type'), opts);
     });
